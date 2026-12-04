@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+*.zip
+.DS_Store
+Thumbs.db
+BITACORA_PROYECTO.md
+bitacora*.md
+INFORME_*.md

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Paisana Bebidas | Vidriera Digital Áurea</title>
+  <meta name="description" content="Vidriera publicitaria autónoma de Paisana Bebidas: Combos para Previas, Vinos Únicos, Café de Especialidad y Canal Bodega Amiga. Escaneá el QR hacia paisanabebidastiendaweb.pages.dev">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#05070b">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Paisana Bebidas — Recomendación Única">
+  <meta property="og:description" content="Combos para Previas • Vinos Únicos • Café de Especialidad • Canal Bodega Amiga. Acceso directo por QR.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/logo-paisana.jpg">
+
+  <!-- Tipografías de Alto Impacto Editorial -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css?v=2.0.0">
+  <link rel="icon" type="image/jpeg" href="assets/logo-paisana.jpg">
+</head>
+<body data-accent="gold">
+
+  <!-- ========================================================================
+       CAPA 0: ESCENARIO CINEMATOGRÁFICO FULL-BLEED 16:9 (DOBLE BUFFER 60FPS)
+       ======================================================================== -->
+  <div class="cinema-stage" aria-hidden="true">
+    <div class="cinema-backdrop active motion-a" id="backdropA"></div>
+    <div class="cinema-backdrop motion-b" id="backdropB"></div>
+    <div class="cinema-color-wash"></div>
+    <div class="cinema-vignette"></div>
+  </div>
+
+  <!-- ========================================================================
+       CAPA 1: GEOMETRÍA ÁUREA VIVA Y ONDAS SONORAS CONVERGENTES AL QR
+       ======================================================================== -->
+  <canvas id="phiCanvas" aria-hidden="true"></canvas>
+
+  <!-- ========================================================================
+       CAPA 2: DISPLAY DE VIDRIERA EN PROPORCIÓN ÁUREA (61.8034% : 38.1966%)
+       Cero menús, cero controles, cero ruido visual. Lectura de 3m a 10m.
+       ======================================================================== -->
+  <main class="vidriera-grid" id="vidrieraGrid">
+
+    <!-- SECCIÓN MAYOR (61.8%): IMPACTO EDITORIAL Y OFERTA CURADA -->
+    <section class="hero-editorial" aria-live="polite">
+
+      <!-- Sello Superior de Marca -->
+      <header class="brand-crest">
+        <div class="crest-ring">
+          <img src="assets/logo-paisana.jpg" alt="Paisana Bebidas" class="crest-logo" id="brandLogo">
+        </div>
+        <div class="crest-text">
+          <span class="crest-title" id="brandName">PAISANA BEBIDAS</span>
+          <span class="crest-sub" id="brandSubtitle">MENDOZA • TIENDA SELECTA</span>
+        </div>
+      </header>
+
+      <!-- Escultura Tipográfica Central -->
+      <div class="hero-copy-block" id="heroCopyBlock">
+        <div class="whisper-kicker" id="whisperKicker">
+          <span class="soundwave-bars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+          </span>
+          <span id="actKicker">APROVECHA NUESTRA RECOMENDACIÓN ÚNICA</span>
+        </div>
+
+        <h1 class="monumental-title">
+          <span class="title-solid" id="actHeadlineTop">PAISANA</span>
+          <span class="title-liquid-gold" id="actHeadlineAccent">Bebidas Selectas</span>
+        </h1>
+
+        <p class="hero-lead" id="actLead">
+          Tu nueva experiencia en Mendoza: escaneá el código en vidriera y pedí sin esperas.
+        </p>
+
+        <!-- Placa Escultórica de Destacado / Precio (Rota cada 6s sin ruido) -->
+        <div class="featured-plaque" id="featuredPlaque">
+          <span class="plaque-item" id="highlightLabel">ENVÍOS EXPRESS &amp; BEBIDAS HELADAS</span>
+          <span class="plaque-divider" aria-hidden="true"></span>
+          <strong class="plaque-value" id="highlightValue">MENDOZA</strong>
+        </div>
+      </div>
+
+      <!-- Riel Minimalista de los 4 Pilares -->
+      <footer class="pillars-rail" id="pillarsRail" aria-hidden="true"></footer>
+
+    </section>
+
+    <!-- SECCIÓN MENOR (38.2%): MONOLITO ÓPTICO QR PERMANENTE E INMUTABLE -->
+    <aside class="qr-monolith-zone" aria-label="Acceso QR Permanente a Tienda Online">
+      <div class="qr-monolith">
+
+        <!-- Píldora Contextual Sincronizada -->
+        <div class="monolith-Dynamic-pill" id="qrContextBadge">
+          CATÁLOGO +570 PRODUCTOS
+        </div>
+
+        <!-- Bóveda Óptica Gigante de Alto Contraste para Escaneo tras Vidrio -->
+        <a href="https://paisanabebidastiendaweb.pages.dev/" target="_blank" rel="noopener noreferrer" class="qr-vault-frame" id="qrLinkAnchor" aria-label="Abrir tienda Paisana Bebidas">
+          <span class="optic-corner oc-tl" aria-hidden="true"></span>
+          <span class="optic-corner oc-tr" aria-hidden="true"></span>
+          <span class="optic-corner oc-bl" aria-hidden="true"></span>
+          <span class="optic-corner oc-br" aria-hidden="true"></span>
+
+          <div class="qr-ivory-canvas" id="qrTargetBox">
+            <div class="qr-svg-holder" id="qrSvgMount">
+              <img src="assets/qr-paisana.svg" alt="QR Tienda Paisana Bebidas" class="qr-svg-img" id="qrFallbackImg">
+            </div>
+            <div class="qr-emblem-center" aria-hidden="true">
+              <img src="assets/logo-paisana.jpg" alt="" id="qrCenterLogo">
+            </div>
+            <div class="qr-light-sweep" aria-hidden="true"></div>
+          </div>
+        </a>
+
+        <!-- Llamado Directo de Conversión -->
+        <div class="monolith-cta">
+          <span class="cta-eyebrow" id="qrActionTop">ESCANEÁ CON TU CÁMARA</span>
+          <h2 class="cta-main" id="qrActionMain">TIENDA ONLINE</h2>
+          <span class="cta-domain" id="qrDomain">paisanabebidastiendaweb.pages.dev</span>
+        </div>
+
+      </div>
+
+      <!-- Aviso Normativo Discreto de Vidriera -->
+      <p class="legal-whisper" id="legalWhisper">
+        Beber con moderación • Prohibida su venta a menores de 18 años • Ley 24.788
+      </p>
+    </aside>
+
+  </main>
+
+  <!-- Hebra de Luz Áurea de Ciclo Continuo (89s -> Reinicio Perpetuo) -->
+  <div class="cycle-progress-edge" aria-hidden="true">
+    <div class="cycle-progress-fill" id="cycleProgressFill"></div>
+  </div>
+
+  <!-- Micro-indicador silencioso de estado de audio para el operador HDMI (invisible a distancia) -->
+  <span class="operator-audio-dot" id="operatorAudioDot" aria-hidden="true"></span>
+
+  <script src="data/campaign.js?v=2.0.0"></script>
+  <script src="app.js?v=2.0.0"></script>
+</body>
+</html>

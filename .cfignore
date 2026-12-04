@@ -1,0 +1,12 @@
+# Archivos excluidos del bundle público en Cloudflare Pages Edge CDN
+BITACORA_PROYECTO.md
+DOCUMENTACION_ARQUITECTURA_Y_MARKETING.md
+README.md
+docs/
+*.py
+*.xlsx
+*.xls
+*.csv
+*.log
+.DS_Store
+Thumbs.db

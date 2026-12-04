@@ -1,0 +1,722 @@
+/* ==========================================================================
+   AUREA VITRINA™ v2.0 — DISPLAY COMERCIAL DE VIDRIERA HDMI (CERO RUIDO)
+   Proporción Maestra: φ = 1.61803398875 | 61.8034% Escena : 38.1966% QR
+   Optimizado para lectura a 3m–10m a través de vidrio en Full HD / 4K y 9:16
+   ========================================================================== */
+
+:root {
+  --phi: 1.61803398875;
+  --ease-phi: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-silk: cubic-bezier(0.382, 0, 0.236, 1);
+
+  --obsidian: #05070b;
+  --gold: #e5aa38;
+  --gold-bright: #ffd166;
+  --gold-pale: #fff4d4;
+  --teal: #3ca1a4;
+  --teal-bright: #64dfdf;
+  --burgundy: #b5384d;
+  --amber: #e89543;
+
+  --accent: var(--gold);
+  --accent-glow: rgba(229, 170, 56, 0.34);
+
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-italic: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body[data-accent="gold"] {
+  --accent: #f6be4e;
+  --accent-glow: rgba(246, 190, 78, 0.34);
+}
+body[data-accent="teal"] {
+  --accent: #64dfdf;
+  --accent-glow: rgba(88, 198, 201, 0.32);
+}
+body[data-accent="burgundy"] {
+  --accent: #e05268;
+  --accent-glow: rgba(181, 56, 77, 0.38);
+}
+body[data-accent="amber"] {
+  --accent: #f4a259;
+  --accent-glow: rgba(232, 149, 67, 0.34);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--obsidian);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body.idle-cursor,
+body.kiosk-locked,
+body.kiosk-locked * {
+  cursor: none !important;
+}
+body.kiosk-locked a {
+  pointer-events: none !important;
+}
+
+/* ==========================================================================
+   CAPA 0: ESCENARIO CINEMATOGRÁFICO FULL-BLEED 100vw × 100vh
+   ========================================================================== */
+.cinema-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--obsidian);
+}
+
+.cinema-backdrop {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 1.618s var(--ease-silk);
+}
+
+.cinema-backdrop.active {
+  opacity: 1;
+}
+
+.cinema-backdrop.active.motion-a {
+  animation: kenBurnsA 20s ease-in-out forwards;
+}
+
+.cinema-backdrop.active.motion-b {
+  animation: kenBurnsB 20s ease-in-out forwards;
+}
+
+@keyframes kenBurnsA {
+  0%   { transform: scale(1.02) translate3d(0%, 0%, 0); }
+  100% { transform: scale(1.11) translate3d(-1.4%, -0.8%, 0); }
+}
+
+@keyframes kenBurnsB {
+  0%   { transform: scale(1.10) translate3d(1.4%, 0.6%, 0); }
+  100% { transform: scale(1.02) translate3d(-0.4%, -0.3%, 0); }
+}
+
+.cinema-color-wash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 78% 50%, var(--accent-glow) 0%, transparent 58%);
+  mix-blend-mode: screen;
+  opacity: 0.65;
+  transition: background 1.618s var(--ease-silk);
+}
+
+/* Viñeta Cinematográfica Direccional:
+   Sombra aterciopelada a izquierda (lectura perfecta a 10m) y derecha (contraste QR),
+   dejando el centro fotográfico (34% - 68%) brillante y vivo. */
+.cinema-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 7, 11, 0.93) 0%,
+      rgba(5, 7, 11, 0.78) 28%,
+      rgba(5, 7, 11, 0.24) 50%,
+      rgba(5, 7, 11, 0.62) 70%,
+      rgba(5, 7, 11, 0.88) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(5, 7, 11, 0.68) 0%,
+      rgba(5, 7, 11, 0.08) 28%,
+      rgba(5, 7, 11, 0.14) 72%,
+      rgba(5, 7, 11, 0.86) 100%
+    );
+}
+
+/* ==========================================================================
+   CAPA 1: GEOMETRÍA ÁUREA CONVERGENTE AL CENTRO DEL QR
+   ========================================================================== */
+#phiCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   CAPA 2: GRILLA DE VIDRIERA EN PROPORCIÓN ÁUREA (61.8034fr : 38.1966fr)
+   ========================================================================== */
+.vidriera-grid {
+  position: relative;
+  z-index: 2;
+  width: 100vw;
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: 61.8034fr 38.1966fr;
+  padding: clamp(24px, 3.6vw, 64px) clamp(28px, 4.2vw, 76px);
+  gap: clamp(20px, 3vw, 56px);
+}
+
+/* ==========================================================================
+   ZONA IZQUIERDA (61.8%): IMPACTO EDITORIAL MONUMENTAL
+   ========================================================================== */
+.hero-editorial {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  height: 100%;
+}
+
+/* Sello de Marca Limpio */
+.brand-crest {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(12px, 1.2vw, 18px);
+}
+
+.crest-ring {
+  width: clamp(50px, 4.4vw, 72px);
+  height: clamp(50px, 4.4vw, 72px);
+  border-radius: 50%;
+  padding: 2.5px;
+  background: linear-gradient(135deg, var(--gold-bright), var(--teal));
+  box-shadow: 0 0 28px rgba(229, 170, 56, 0.42);
+  flex-shrink: 0;
+}
+
+.crest-logo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.crest-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.crest-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.35vw, 1.6rem);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
+}
+
+.crest-sub {
+  font-size: clamp(0.68rem, 0.82vw, 0.92rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--gold-bright);
+}
+
+/* Bloque Central Escultórico */
+.hero-copy-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(14px, 2vh, 26px);
+  max-width: 94%;
+  transition: opacity 0.618s var(--ease-silk), transform 0.618s var(--ease-phi);
+}
+
+.hero-copy-block.is-changing {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* Susurro Vocal Activo */
+.whisper-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(8, 12, 19, 0.66);
+  border: 1px solid rgba(255, 209, 102, 0.36);
+  backdrop-filter: blur(10px);
+  font-size: clamp(0.72rem, 0.92vw, 1.05rem);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  transition: border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.whisper-kicker.speaking {
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 26px rgba(255, 209, 102, 0.32);
+}
+
+.soundwave-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 16px;
+}
+
+.soundwave-bars i {
+  display: block;
+  width: 3px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--gold-bright);
+  opacity: 0.65;
+  transition: height 0.2s ease;
+}
+
+.whisper-kicker.speaking .soundwave-bars i:nth-child(1) { animation: wavePulse 0.62s infinite ease-in-out 0.00s; }
+.whisper-kicker.speaking .soundwave-bars i:nth-child(2) { animation: wavePulse 0.62s infinite ease-in-out 0.12s; }
+.whisper-kicker.speaking .soundwave-bars i:nth-child(3) { animation: wavePulse 0.62s infinite ease-in-out 0.24s; }
+.whisper-kicker.speaking .soundwave-bars i:nth-child(4) { animation: wavePulse 0.62s infinite ease-in-out 0.36s; }
+.whisper-kicker.speaking .soundwave-bars i:nth-child(5) { animation: wavePulse 0.62s infinite ease-in-out 0.48s; }
+
+@keyframes wavePulse {
+  0%, 100% { height: 4px; opacity: 0.5; }
+  50%      { height: 16px; opacity: 1; }
+}
+
+/* Titular Monumental de Vidriera (Legible a 10 metros) */
+.monumental-title {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+}
+
+.title-solid {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3.1rem, 6.4vw, 7.6rem);
+  color: #ffffff;
+  text-shadow: 0 12px 38px rgba(0, 0, 0, 0.85);
+}
+
+.title-liquid-gold {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(3.5rem, 7.2vw, 8.5rem);
+  line-height: 0.98;
+  padding-right: 12px;
+  background: linear-gradient(
+    115deg,
+    var(--gold-pale) 0%,
+    var(--gold-bright) 35%,
+    var(--accent) 68%,
+    var(--gold-pale) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.78));
+  animation: goldShimmer 8s linear infinite;
+}
+
+@keyframes goldShimmer {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+.hero-lead {
+  font-size: clamp(1.08rem, 1.58vw, 1.88rem);
+  font-weight: 500;
+  line-height: 1.38;
+  color: rgba(252, 250, 245, 0.92);
+  max-width: 36ch;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+}
+
+/* Placa Escultórica de Oferta / Destacado */
+.featured-plaque {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(14px, 1.5vw, 24px);
+  padding: clamp(12px, 1.4vh, 18px) clamp(20px, 2vw, 32px);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(12, 18, 28, 0.88), rgba(7, 10, 16, 0.94));
+  border: 1.5px solid rgba(255, 209, 102, 0.48);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.7),
+    0 0 32px var(--accent-glow);
+  backdrop-filter: blur(14px);
+  transition: opacity 0.42s ease, transform 0.42s var(--ease-phi);
+}
+
+.featured-plaque.swapping {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.plaque-item {
+  font-size: clamp(0.86rem, 1.15vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+}
+
+.plaque-divider {
+  width: 2px;
+  height: clamp(20px, 2.4vh, 30px);
+  background: rgba(255, 209, 102, 0.45);
+}
+
+.plaque-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 1.55vw, 1.85rem);
+  font-weight: 900;
+  color: var(--gold-bright);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* Riel Inferior de los 4 Pilares */
+.pillars-rail {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 32px);
+  flex-wrap: wrap;
+}
+
+.rail-item {
+  position: relative;
+  padding-bottom: 8px;
+  font-size: clamp(0.72rem, 0.9vw, 1.04rem);
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  color: rgba(255, 255, 255, 0.42);
+  transition: color 0.5s ease;
+}
+
+.rail-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--gold-bright);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.618s var(--ease-phi);
+}
+
+.rail-item.active {
+  color: #ffffff;
+  text-shadow: 0 0 18px rgba(255, 209, 102, 0.45);
+}
+
+.rail-item.active::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   ZONA DERECHA (38.2%): MONOLITO ÓPTICO QR PERMANENTE E INMUTABLE
+   Visible 100% del tiempo. Contraste calibrado para escaneo tras vidrio.
+   ========================================================================== */
+.qr-monolith-zone {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.qr-monolith {
+  width: 100%;
+  max-width: 490px;
+  padding: clamp(22px, 2.8vw, 42px) clamp(20px, 2.4vw, 38px);
+  border-radius: 32px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 209, 102, 0.18) 0%, transparent 62%),
+    linear-gradient(175deg, rgba(14, 20, 31, 0.86) 0%, rgba(6, 9, 15, 0.94) 100%);
+  border: 1.5px solid rgba(255, 209, 102, 0.46);
+  box-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.82),
+    0 0 60px var(--accent-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(16px, 2.2vh, 28px);
+  transition: box-shadow 1.2s var(--ease-silk);
+}
+
+.monolith-Dynamic-pill {
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: rgba(255, 209, 102, 0.14);
+  border: 1px solid rgba(255, 209, 102, 0.52);
+  font-size: clamp(0.76rem, 0.95vw, 1.08rem);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--gold-bright);
+  text-transform: uppercase;
+}
+
+/* Marco de Visor de Cámara + Placa Marfil Gigante */
+.qr-vault-frame {
+  position: relative;
+  padding: clamp(12px, 1.2vw, 18px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.382s var(--ease-phi);
+}
+
+.qr-vault-frame:hover {
+  transform: scale(1.025);
+}
+
+.optic-corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-color: var(--gold-bright);
+  border-style: solid;
+  pointer-events: none;
+  animation: cornerGlow 2.618s infinite ease-in-out;
+}
+.oc-tl { top: 0; left: 0; border-width: 3.5px 0 0 3.5px; border-top-left-radius: 16px; }
+.oc-tr { top: 0; right: 0; border-width: 3.5px 3.5px 0 0; border-top-right-radius: 16px; }
+.oc-bl { bottom: 0; left: 0; border-width: 0 0 3.5px 3.5px; border-bottom-left-radius: 16px; }
+.oc-br { bottom: 0; right: 0; border-width: 0 3.5px 3.5px 0; border-bottom-right-radius: 16px; }
+
+@keyframes cornerGlow {
+  0%, 100% { opacity: 0.72; }
+  50%      { opacity: 1; filter: drop-shadow(0 0 10px rgba(255, 209, 102, 0.85)); }
+}
+
+.qr-ivory-canvas {
+  position: relative;
+  width: clamp(200px, min(22.5vw, 41vh), 360px);
+  height: clamp(200px, min(22.5vw, 41vh), 360px);
+  border-radius: 20px;
+  background: #fffdf7;
+  padding: clamp(10px, 1vw, 16px);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.7),
+    0 0 0 5px rgba(255, 209, 102, 0.28);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.qr-svg-holder,
+.qr-svg-img,
+.qr-svg-holder svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Medallón Central (<14% de área sobre Nivel H 30% = Escaneo Inmediato) */
+.qr-emblem-center {
+  position: absolute;
+  width: 20%;
+  height: 20%;
+  border-radius: 50%;
+  background: #fffdf7;
+  padding: 3.5px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.32);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.qr-emblem-center img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.qr-light-sweep {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 30%;
+  background: linear-gradient(to bottom, transparent, rgba(229, 170, 56, 0.13), transparent);
+  pointer-events: none;
+  animation: sweepBeam 4.236s infinite ease-in-out;
+}
+
+@keyframes sweepBeam {
+  0%   { top: -32%; }
+  50%  { top: 102%; }
+  100% { top: -32%; }
+}
+
+/* Bloque CTA Monumental bajo el QR */
+.monolith-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.cta-eyebrow {
+  font-size: clamp(0.74rem, 0.92vw, 1.05rem);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--teal-bright);
+}
+
+.cta-main {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.2vw, 2.65rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+}
+
+.cta-domain {
+  margin-top: 2px;
+  font-size: clamp(0.8rem, 0.98vw, 1.12rem);
+  font-weight: 700;
+  color: var(--gold-bright);
+  letter-spacing: 0.03em;
+}
+
+.legal-whisper {
+  position: absolute;
+  bottom: -6px;
+  font-size: clamp(0.62rem, 0.72vw, 0.8rem);
+  color: rgba(255, 255, 255, 0.42);
+  letter-spacing: 0.03em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   HEBRA DE PROGRESO ÁUREO AL RAS INFERIOR + PUNTO SILENCIOSO DE OPERADOR
+   ========================================================================== */
+.cycle-progress-edge {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3.5px;
+  z-index: 5;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.cycle-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--teal), var(--gold), var(--gold-bright));
+  box-shadow: 0 0 16px var(--gold-bright);
+}
+
+/* Punto microscópico (6px) en esquina inferior derecha:
+   Invisible desde la vereda; ámbar tenue si el navegador del PC espera 1 clic
+   inicial de audio, desaparece por completo en cuanto el audio está activo. */
+.operator-audio-dot {
+  position: fixed;
+  right: 10px;
+  bottom: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  z-index: 6;
+  background: transparent;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.operator-audio-dot.pending {
+  background: rgba(255, 209, 102, 0.65);
+  box-shadow: 0 0 8px rgba(255, 209, 102, 0.65);
+}
+
+/* ==========================================================================
+   ADAPTACIÓN TÓTEM VERTICAL (9:16) Y PANTALLAS COMPACTAS
+   Mantiene 61.8% Escena Superior : 38.2% Monolito QR Inferior
+   ========================================================================== */
+@media (max-width: 1024px) and (orientation: portrait), (max-width: 860px) {
+  .cinema-vignette {
+    background: linear-gradient(
+      180deg,
+      rgba(5, 7, 11, 0.82) 0%,
+      rgba(5, 7, 11, 0.32) 42%,
+      rgba(5, 7, 11, 0.90) 72%,
+      rgba(5, 7, 11, 0.97) 100%
+    );
+  }
+
+  .vidriera-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: 61.8034fr 38.1966fr;
+    padding: clamp(16px, 3vw, 28px);
+    gap: 14px;
+  }
+
+  .pillars-rail {
+    gap: 12px;
+  }
+
+  .rail-item {
+    font-size: 0.7rem;
+  }
+
+  .qr-monolith {
+    max-width: 100%;
+    height: 100%;
+    flex-direction: row;
+    justify-content: center;
+    padding: 14px 22px;
+    gap: clamp(16px, 4vw, 32px);
+    border-radius: 24px;
+  }
+
+  .monolith-Dynamic-pill {
+    display: none;
+  }
+
+  .qr-ivory-canvas {
+    width: clamp(128px, 28vw, 190px);
+    height: clamp(128px, 28vw, 190px);
+    padding: 8px;
+  }
+
+  .monolith-cta {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .legal-whisper {
+    display: none;
+  }
+}
